@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderlust — Discover Your Next Adventure</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Glide.js (carousel/slider) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.2/dist/css/glide.core.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.2/dist/css/glide.theme.min.css" />
+
+  <!-- AOS — Animate On Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Leaflet — interactive maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!--
+    Third-Party JavaScript Libraries Used
+    ======================================
+    1. Glide.js      — Hero image carousel/slider (autoplay, arrows, dot navigation)
+    2. AOS           — Animate On Scroll (fade/zoom effects triggered on scroll)
+    3. Leaflet.js    — Interactive world map with markers and popups
+    4. Chart.js      — Monthly temperature bar chart in the Climate section
+  -->
+
+  <!-- ================================================
+       Navigation
+       ================================================ -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#hero">Wanderlust</a>
+
+      <ul class="nav__links" role="list">
+        <li><a class="nav__link" href="#destinations">Destinations</a></li>
+        <li><a class="nav__link" href="#map">Map</a></li>
+        <li><a class="nav__link" href="#climate">Climate</a></li>
+        <li><a class="nav__link" href="#gallery">Gallery</a></li>
+      </ul>
+
+      <a class="nav__cta" href="#newsletter">Plan a Trip</a>
+
+      <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav__mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+      <a class="nav__mobile-link" href="#destinations">Destinations</a>
+      <a class="nav__mobile-link" href="#map">Map</a>
+      <a class="nav__mobile-link" href="#climate">Climate</a>
+      <a class="nav__mobile-link" href="#gallery">Gallery</a>
+      <a class="nav__mobile-link" href="#newsletter">Plan a Trip</a>
+    </div>
+  </nav>
+
+  <!-- ================================================
+       Hero — Glide.js Slider
+       ================================================ -->
+  <section class="hero" id="hero">
+    <div class="glide">
+      <div class="glide__track" data-glide-el="track">
+        <ul class="glide__slides">
+
+          <li class="glide__slide hero__slide">
+            <img
+              class="hero__slide-img"
+              src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1920&q=80"
+              alt="Santorini, Greece — white buildings on cliffs overlooking the sea"
+              loading="eager"
+            />
+            <div class="hero__slide-overlay" aria-hidden="true"></div>
+            <div class="hero__slide-content">
+              <span class="hero__slide-tag">Featured Destination</span>
+              <h1 class="hero__slide-title">Santorini,<br />Greece</h1>
+              <p class="hero__slide-desc">Whitewashed villages perched on volcanic cliffs above the deep-blue Aegean.</p>
+            </div>
+          </li>
+
+          <li class="glide__slide hero__slide">
+            <img
+              class="hero__slide-img"
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1920&q=80"
+              alt="Bali, Indonesia — lush terraced rice fields"
+              loading="lazy"
+            />
+            <div class="hero__slide-overlay" aria-hidden="true"></div>
+            <div class="hero__slide-content">
+              <span class="hero__slide-tag">Tropical Escape</span>
+              <h1 class="hero__slide-title">Bali,<br />Indonesia</h1>
+              <p class="hero__slide-desc">Ancient temples, terraced rice paddies, and warm waves — Bali is pure magic.</p>
+            </div>
+          </li>
+
+          <li class="glide__slide hero__slide">
+            <img
+              class="hero__slide-img"
+              src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1920&q=80"
+              alt="Tokyo, Japan — city skyline at dusk"
+              loading="lazy"
+            />
+            <div class="hero__slide-overlay" aria-hidden="true"></div>
+            <div class="hero__slide-content">
+              <span class="hero__slide-tag">Urban Adventure</span>
+              <h1 class="hero__slide-title">Tokyo,<br />Japan</h1>
+              <p class="hero__slide-desc">Where ancient shrines and cherry blossoms meet neon-lit streets and world-class cuisine.</p>
+            </div>
+          </li>
+
+          <li class="glide__slide hero__slide">
+            <img
+              class="hero__slide-img"
+              src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=1920&q=80"
+              alt="Iceland — northern lights over a mountain lake"
+              loading="lazy"
+            />
+            <div class="hero__slide-overlay" aria-hidden="true"></div>
+            <div class="hero__slide-content">
+              <span class="hero__slide-tag">Northern Wonder</span>
+              <h1 class="hero__slide-title">Iceland</h1>
+              <p class="hero__slide-desc">Glaciers, geysers, and the shimmering aurora borealis on the edge of the Arctic.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="glide__bullets" data-glide-el="controls[nav]">
+        <button class="glide__bullet" data-glide-dir="=0" aria-label="Slide 1"></button>
+        <button class="glide__bullet" data-glide-dir="=1" aria-label="Slide 2"></button>
+        <button class="glide__bullet" data-glide-dir="=2" aria-label="Slide 3"></button>
+        <button class="glide__bullet" data-glide-dir="=3" aria-label="Slide 4"></button>
+      </div>
+
+      <div class="glide__arrows" data-glide-el="controls">
+        <button class="glide__arrow glide__arrow--left" data-glide-dir="<" aria-label="Previous slide">&#8592;</button>
+        <button class="glide__arrow glide__arrow--right" data-glide-dir=">" aria-label="Next slide">&#8594;</button>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero__scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Stats Bar
+       ================================================ -->
+  <section class="stats" aria-label="Site statistics">
+    <div class="container stats__grid">
+      <div class="stat" data-aos="fade-up" data-aos-delay="0">
+        <div class="stat__number" data-target="120">0</div>
+        <div class="stat__label">Destinations</div>
+      </div>
+      <div class="stat" data-aos="fade-up" data-aos-delay="80">
+        <div class="stat__number" data-target="48000">0</div>
+        <div class="stat__label">Happy Travelers</div>
+      </div>
+      <div class="stat" data-aos="fade-up" data-aos-delay="160">
+        <div class="stat__number" data-target="62">0</div>
+        <div class="stat__label">Countries</div>
+      </div>
+      <div class="stat" data-aos="fade-up" data-aos-delay="240">
+        <div class="stat__number" data-target="99">0</div>
+        <div class="stat__label">% Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Featured Destinations — AOS animations
+       ================================================ -->
+  <section class="destinations section" id="destinations">
+    <div class="container">
+      <header class="section__header" data-aos="fade-up">
+        <span class="section__eyebrow">Where to next?</span>
+        <h2 class="section__title">Featured Destinations</h2>
+        <p class="section__subtitle">Handpicked escapes for every kind of traveler — from sun-soaked islands to mountain wilderness.</p>
+      </header>
+
+      <div class="destinations__grid">
+
+        <article class="destination-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="destination-card__img-wrap">
+            <img
+              class="destination-card__img"
+              src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80"
+              alt="Santorini, Greece"
+              loading="lazy"
+            />
+            <span class="destination-card__badge">Best Seller</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__region">Europe · Greece</p>
+            <h3 class="destination-card__name">Santorini</h3>
+            <p class="destination-card__desc">Clifftop villages, volcanic beaches, and some of the world's most celebrated sunsets over the caldera.</p>
+            <div class="destination-card__footer">
+              <div class="destination-card__price">From <strong>$1,240</strong></div>
+              <a class="destination-card__btn" href="#newsletter">Explore</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="destination-card__img-wrap">
+            <img
+              class="destination-card__img"
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80"
+              alt="Bali, Indonesia"
+              loading="lazy"
+            />
+            <span class="destination-card__badge">Trending</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__region">Asia · Indonesia</p>
+            <h3 class="destination-card__name">Bali</h3>
+            <p class="destination-card__desc">Lush jungle retreats, spiritual temples, and world-class surf breaks make Bali endlessly captivating.</p>
+            <div class="destination-card__footer">
+              <div class="destination-card__price">From <strong>$980</strong></div>
+              <a class="destination-card__btn" href="#newsletter">Explore</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="destination-card__img-wrap">
+            <img
+              class="destination-card__img"
+              src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80"
+              alt="Tokyo, Japan"
+              loading="lazy"
+            />
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__region">Asia · Japan</p>
+            <h3 class="destination-card__name">Tokyo</h3>
+            <p class="destination-card__desc">Sushi at 3am, bullet trains, Shibuya crossing, and cherry blossoms — Tokyo defies expectation at every turn.</p>
+            <div class="destination-card__footer">
+              <div class="destination-card__price">From <strong>$1,480</strong></div>
+              <a class="destination-card__btn" href="#newsletter">Explore</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="destination-card__img-wrap">
+            <img
+              class="destination-card__img"
+              src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80"
+              alt="Patagonia, Chile"
+              loading="lazy"
+            />
+            <span class="destination-card__badge">Adventure</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__region">South America · Chile</p>
+            <h3 class="destination-card__name">Patagonia</h3>
+            <p class="destination-card__desc">Dramatic granite towers, vast ice fields, and condors soaring over the last wilderness at the end of the world.</p>
+            <div class="destination-card__footer">
+              <div class="destination-card__price">From <strong>$2,100</strong></div>
+              <a class="destination-card__btn" href="#newsletter">Explore</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="destination-card__img-wrap">
+            <img
+              class="destination-card__img"
+              src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=600&q=80"
+              alt="Marrakech, Morocco"
+              loading="lazy"
+            />
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__region">Africa · Morocco</p>
+            <h3 class="destination-card__name">Marrakech</h3>
+            <p class="destination-card__desc">A sensory feast of spice markets, riads, mosaic tilework, and the vast golden Sahara just beyond.</p>
+            <div class="destination-card__footer">
+              <div class="destination-card__price">From <strong>$890</strong></div>
+              <a class="destination-card__btn" href="#newsletter">Explore</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="destination-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="destination-card__img-wrap">
+            <img
+              class="destination-card__img"
+              src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=600&q=80"
+              alt="Iceland — aurora borealis"
+              loading="lazy"
+            />
+            <span class="destination-card__badge">Bucket List</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__region">Europe · Iceland</p>
+            <h3 class="destination-card__name">Iceland</h3>
+            <p class="destination-card__desc">Watch the aurora dance over black sand beaches, soak in geothermal pools, and chase waterfalls through lava fields.</p>
+            <div class="destination-card__footer">
+              <div class="destination-card__price">From <strong>$1,650</strong></div>
+              <a class="destination-card__btn" href="#newsletter">Explore</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Interactive Map — Leaflet.js
+       ================================================ -->
+  <section class="map-section section" id="map">
+    <div class="container">
+      <header class="section__header" data-aos="fade-up">
+        <span class="section__eyebrow">Explore the world</span>
+        <h2 class="section__title">Find Your Destination</h2>
+        <p class="section__subtitle">Click any location on the map or select from the list to zoom in.</p>
+      </header>
+
+      <div class="map-section__layout">
+        <div class="map-section__info" data-aos="fade-right">
+          <p class="map-section__lead">From the Mediterranean coast to the edge of Patagonia — our routes span every continent.</p>
+          <ul class="map-locations" id="map-locations" role="list">
+            <li class="map-location-item is-active" data-index="0">
+              <span class="map-location-item__dot" aria-hidden="true"></span>
+              <span class="map-location-item__name">Santorini</span>
+              <span class="map-location-item__country">Greece</span>
+            </li>
+            <li class="map-location-item" data-index="1">
+              <span class="map-location-item__dot" aria-hidden="true"></span>
+              <span class="map-location-item__name">Bali</span>
+              <span class="map-location-item__country">Indonesia</span>
+            </li>
+            <li class="map-location-item" data-index="2">
+              <span class="map-location-item__dot" aria-hidden="true"></span>
+              <span class="map-location-item__name">Tokyo</span>
+              <span class="map-location-item__country">Japan</span>
+            </li>
+            <li class="map-location-item" data-index="3">
+              <span class="map-location-item__dot" aria-hidden="true"></span>
+              <span class="map-location-item__name">Patagonia</span>
+              <span class="map-location-item__country">Chile / Argentina</span>
+            </li>
+            <li class="map-location-item" data-index="4">
+              <span class="map-location-item__dot" aria-hidden="true"></span>
+              <span class="map-location-item__name">Marrakech</span>
+              <span class="map-location-item__country">Morocco</span>
+            </li>
+            <li class="map-location-item" data-index="5">
+              <span class="map-location-item__dot" aria-hidden="true"></span>
+              <span class="map-location-item__name">Reykjavik</span>
+              <span class="map-location-item__country">Iceland</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="map-section__map-wrap" data-aos="fade-left">
+          <div id="travel-map" aria-label="Interactive world map showing travel destinations"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Climate Chart — Chart.js
+       ================================================ -->
+  <section class="climate section" id="climate">
+    <div class="container">
+      <header class="section__header" data-aos="fade-up">
+        <span class="section__eyebrow">Plan ahead</span>
+        <h2 class="section__title">Average Monthly Temperatures</h2>
+        <p class="section__subtitle">Compare climates across destinations to pick the perfect time to travel.</p>
+      </header>
+
+      <div class="climate__tabs" role="tablist" data-aos="fade-up">
+        <button class="climate__tab is-active" role="tab" data-dest="santorini" aria-selected="true">Santorini</button>
+        <button class="climate__tab" role="tab" data-dest="bali" aria-selected="false">Bali</button>
+        <button class="climate__tab" role="tab" data-dest="tokyo" aria-selected="false">Tokyo</button>
+        <button class="climate__tab" role="tab" data-dest="reykjavik" aria-selected="false">Reykjavik</button>
+      </div>
+
+      <div class="climate__chart-wrap" data-aos="fade-up" data-aos-delay="100">
+        <canvas id="climate-chart" aria-label="Monthly temperature bar chart" role="img"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Photo Gallery — AOS animations
+       ================================================ -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <header class="section__header" data-aos="fade-up">
+        <span class="section__eyebrow">Moments captured</span>
+        <h2 class="section__title">Travel Gallery</h2>
+        <p class="section__subtitle">A glimpse of the extraordinary places waiting for you.</p>
+      </header>
+
+      <div class="gallery__grid">
+        <div class="gallery__item" data-aos="zoom-in" data-aos-delay="0">
+          <img
+            class="gallery__img"
+            src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1200&q=80"
+            alt="Tropical beach with turquoise water"
+            loading="lazy"
+          />
+          <div class="gallery__item-overlay" aria-hidden="true">
+            <span class="gallery__item-icon">⊕</span>
+          </div>
+        </div>
+        <div class="gallery__item" data-aos="zoom-in" data-aos-delay="60">
+          <img
+            class="gallery__img"
+            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80"
+            alt="Misty forest path"
+            loading="lazy"
+          />
+          <div class="gallery__item-overlay" aria-hidden="true">
+            <span class="gallery__item-icon">⊕</span>
+          </div>
+        </div>
+        <div class="gallery__item" data-aos="zoom-in" data-aos-delay="120">
+          <img
+            class="gallery__img"
+            src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80"
+            alt="Santorini blue-domed church"
+            loading="lazy"
+          />
+          <div class="gallery__item-overlay" aria-hidden="true">
+            <span class="gallery__item-icon">⊕</span>
+          </div>
+        </div>
+        <div class="gallery__item" data-aos="zoom-in" data-aos-delay="180">
+          <img
+            class="gallery__img"
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80"
+            alt="Dramatic mountain peak"
+            loading="lazy"
+          />
+          <div class="gallery__item-overlay" aria-hidden="true">
+            <span class="gallery__item-icon">⊕</span>
+          </div>
+        </div>
+        <div class="gallery__item" data-aos="zoom-in" data-aos-delay="240">
+          <img
+            class="gallery__img"
+            src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80"
+            alt="Traditional Japanese torii gates"
+            loading="lazy"
+          />
+          <div class="gallery__item-overlay" aria-hidden="true">
+            <span class="gallery__item-icon">⊕</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Newsletter / CTA
+       ================================================ -->
+  <section class="newsletter" id="newsletter" data-aos="fade-up">
+    <div class="container">
+      <h2 class="newsletter__title">Ready to Wander?</h2>
+      <p class="newsletter__subtitle">Get curated itineraries, exclusive deals, and travel inspiration straight to your inbox.</p>
+      <form class="newsletter__form" novalidate>
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input
+          class="newsletter__input"
+          id="newsletter-email"
+          type="email"
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        />
+        <button class="newsletter__btn" type="submit">Subscribe Free</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================================================
+       Footer
+       ================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__brand-logo">Wanderlust</div>
+          <p class="footer__brand-desc">We believe travel is the best education. Let us guide you to the world's most extraordinary places.</p>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Destinations</p>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#destinations">Europe</a></li>
+            <li><a class="footer__link" href="#destinations">Asia</a></li>
+            <li><a class="footer__link" href="#destinations">Americas</a></li>
+            <li><a class="footer__link" href="#destinations">Africa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Company</p>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#newsletter">About Us</a></li>
+            <li><a class="footer__link" href="#newsletter">Careers</a></li>
+            <li><a class="footer__link" href="#newsletter">Press</a></li>
+            <li><a class="footer__link" href="#newsletter">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="footer__col-title">Support</p>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#newsletter">FAQ</a></li>
+            <li><a class="footer__link" href="#newsletter">Privacy</a></li>
+            <li><a class="footer__link" href="#newsletter">Terms</a></li>
+            <li><a class="footer__link" href="#newsletter">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2025 Wanderlust Travel Co. All rights reserved.</p>
+        <p>Built with Glide.js · AOS · Leaflet · Chart.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================
+       Scripts (CDN)
+       ================================================ -->
+  <!-- Glide.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.2/dist/glide.min.js"></script>
+
+  <!-- AOS — Animate On Scroll -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- App logic -->
+  <script src="js/main.js"></script>
+</body>
+</html>
